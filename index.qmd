@@ -14,7 +14,7 @@ filters:
   - roughnotation
   - more-fragments
   - editable
-pagetitle: Title of Talk
+pagetitle: Slidecrafting - Past and Future
 echo: false
 code-line-numbers: false
 ---
@@ -23,6 +23,10 @@ code-line-numbers: false
 
 ::: {.spotlight-text}
 Slidecrafting
+:::
+
+::: {.spotlight-text}
+Past and Future
 :::
 
 ## {.center}

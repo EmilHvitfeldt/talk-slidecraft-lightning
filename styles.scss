@@ -68,13 +68,18 @@ $body-color: theme-color("black");
 .spotlight-text {
   position: relative;
   width: 100%;
-  height: 300px;
+  height: 200px;
   display: flex;
   justify-content: center;
   align-items: center;
   background: theme-color("dark");
   overflow: hidden;
   border-radius: 10px;
+  margin-bottom: -20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   span {
     position: absolute;
@@ -89,10 +94,29 @@ $body-color: theme-color("black");
       &:nth-child(#{$i}) {
         color: rgba(random(30), random(100), random(155) + 100, 1);
         filter: blur(#{random(20) - 8}px);
-        animation: spotlight#{$i} #{random(10000) + 10000}ms ease-in-out infinite alternate;
+        animation: spotlight#{$i} #{(random(10000) + 10000) * 2}ms ease-in-out infinite alternate;
       }
 
       @keyframes spotlight#{$i} {
+        0% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        25% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        50% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        75% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        100% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+      }
+    }
+  }
+
+  // Second spotlight-text gets different animations
+  &:nth-of-type(2) span {
+    @for $i from 1 through 30 {
+      &:nth-child(#{$i}) {
+        color: rgba(random(30), random(100), random(155) + 100, 1);
+        filter: blur(#{random(20) - 8}px);
+        animation: spotlight2-#{$i} #{(random(10000) + 10000) * 2}ms ease-in-out infinite alternate;
+      }
+
+      @keyframes spotlight2-#{$i} {
         0% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
         25% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
         50% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
