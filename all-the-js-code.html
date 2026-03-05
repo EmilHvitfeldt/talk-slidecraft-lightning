@@ -1,0 +1,105 @@
+<script type="text/javascript">
+// Generate spotlight text spans
+document.querySelectorAll('.spotlight-text').forEach(container => {
+  const text = container.textContent.trim();
+  container.textContent = '';
+  for (let i = 0; i < 30; i++) {
+    const span = document.createElement('span');
+    span.textContent = text;
+    container.appendChild(span);
+  }
+});
+
+// Copy bg-* classes from level1 slides to their stack wrapper (only the wrapper, not siblings)
+document.querySelectorAll('.level1[class*="bg-"]').forEach(slide => {
+  const bgClass = [...slide.classList].find(c => c.startsWith('bg-'));
+  if (bgClass && slide.parentElement.tagName === 'SECTION') {
+    // Add class only to wrapper, not to child slides
+    slide.parentElement.classList.add(bgClass + '-stack');
+  }
+});
+
+// Advance embedded slides on fragment click
+Reveal.on('ready', () => {
+  Reveal.on('fragmentshown', event => {
+    if (event.fragment.classList.contains("advance-slide")) {
+      const iframe = Reveal.getCurrentSlide().querySelector("iframe");
+      if (iframe) {
+        try {
+          iframe.contentWindow.Reveal.right();
+        } catch(e) {
+          console.log("Cannot access iframe Reveal - likely cross-origin");
+        }
+      }
+    }
+  });
+
+  Reveal.on('fragmenthidden', event => {
+    if (event.fragment.classList.contains("advance-slide")) {
+      const iframe = Reveal.getCurrentSlide().querySelector("iframe");
+      if (iframe) {
+        try {
+          iframe.contentWindow.Reveal.left();
+        } catch(e) {
+          console.log("Cannot access iframe Reveal - likely cross-origin");
+        }
+      }
+    }
+  });
+
+  // Live update codewindow when editable image moves
+  let updateInterval = null;
+  let watcherActive = false;
+
+  const setupBernardWatcher = () => {
+    const bernardImg = document.querySelector('img[src*="bernard"], img[data-src*="bernard"]');
+    if (!bernardImg) return;
+
+    const slide = bernardImg.closest('section');
+    const codeElement = slide?.querySelector('.codewindow pre code');
+    if (!codeElement) return;
+
+    let lastStyle = '';
+
+    const updateCode = () => {
+      const imgStyle = bernardImg.getAttribute('style') || '';
+      const container = bernardImg.parentElement;
+      const containerStyle = container?.getAttribute('style') || '';
+      const combinedStyle = imgStyle + containerStyle;
+
+      if (combinedStyle === lastStyle) return;
+      lastStyle = combinedStyle;
+
+      const widthMatch = imgStyle.match(/width:\s*([\d.]+)/);
+      const heightMatch = imgStyle.match(/height:\s*([\d.]+)/);
+      const leftMatch = containerStyle.match(/left:\s*([\d.-]+)/);
+      const topMatch = containerStyle.match(/top:\s*([\d.-]+)/);
+
+      let attrs = '.editable';
+      if (widthMatch) attrs += ` width="${Math.round(parseFloat(widthMatch[1]))}px"`;
+      if (heightMatch) attrs += ` height="${Math.round(parseFloat(heightMatch[1]))}px"`;
+      if (leftMatch) attrs += ` left="${Math.round(parseFloat(leftMatch[1]))}px"`;
+      if (topMatch) attrs += ` top="${Math.round(parseFloat(topMatch[1]))}px"`;
+
+      codeElement.textContent = '---\nformat: revealjs\nfilters:\n  - editable\n---\n\n![](images/bernard.jpg){' + attrs + '}';
+    };
+
+    const startWatching = () => {
+      if (watcherActive) return;
+      watcherActive = true;
+      lastStyle = bernardImg.getAttribute('style') || '';
+      // Clear any existing interval
+      if (updateInterval) clearInterval(updateInterval);
+      // Poll for changes every 100ms
+      updateInterval = setInterval(updateCode, 100);
+    };
+
+    // Start watching only after first interaction
+    bernardImg.addEventListener('mousedown', startWatching);
+  };
+
+  // Try setup now and on every slide change (with delay to let images load)
+  setTimeout(setupBernardWatcher, 500);
+  Reveal.on('slidechanged', () => setTimeout(setupBernardWatcher, 100));
+});
+</script>

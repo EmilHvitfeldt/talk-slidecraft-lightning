@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css?family=Anton');
+
+$colors: (
+  "white": #FFFFFF,
+  "black": #222222,
+  "cream": #FAF3E0,
+  "coral": #E8594E,
+  "teal": #3AAFA9,
+  "purple": #3D2352,
+  "yellow": #F7B32B,
+  "dark": #050A19
+);
+
+/*-- scss:functions --*/
+
+@function theme-color($color) {
+  @return map-get($colors, $color);
+}
+
+/*-- scss:defaults --*/
+
+$body-bg: theme-color("white");
+$body-color: theme-color("black");
+
+/*-- scss:rules --*/
+
+@each $name, $color in $colors {
+  .text-#{$name} {
+    color: $color;
+  }
+
+  .bg-#{$name} {
+    background-color: $color !important;
+  }
+}
+
+// Reset level2 slides to default background
+.level2 {
+  background-color: $body-bg !important;
+}
+
+// Drop shadow for images
+.reveal img {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Styling for iframes
+.reveal iframe {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Codewindow text wrapping
+.codewindow pre code {
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  overflow-x: hidden !important;
+}
+
+// Spotlight text effect
+.spotlight-text {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: theme-color("dark");
+  overflow: hidden;
+  border-radius: 10px;
+
+  span {
+    position: absolute;
+    font-size: 6rem;
+    color: #fff;
+    line-height: 6rem;
+    font-family: 'Anton', sans-serif;
+    mix-blend-mode: screen;
+    letter-spacing: 0.5rem;
+
+    @for $i from 1 through 30 {
+      &:nth-child(#{$i}) {
+        color: rgba(random(30), random(100), random(155) + 100, 1);
+        filter: blur(#{random(20) - 8}px);
+        animation: spotlight#{$i} #{random(10000) + 10000}ms ease-in-out infinite alternate;
+      }
+
+      @keyframes spotlight#{$i} {
+        0% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        25% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        50% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        75% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+        100% { clip-path: circle(#{random(100) + 40}px at #{random(100) * 1%} #{random(100) * 1%}); }
+      }
+    }
+  }
+}

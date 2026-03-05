@@ -1,0 +1,258 @@
+---
+format:
+  revealjs:
+    theme: [default, styles.scss]
+    width: 1280
+    height: 720
+    include-after-body:
+      - "all-the-js-code.html"
+revealjs-plugins:
+  - editable
+  - codewindow
+filters:
+  - flourish
+  - roughnotation
+  - more-fragments
+  - editable
+pagetitle: Title of Talk
+echo: false
+code-line-numbers: false
+---
+
+# {.bg-dark}
+
+::: {.spotlight-text}
+Slidecrafting
+:::
+
+## {.center}
+
+::: r-fit-text
+style & themes - slide features - writing experience
+:::
+
+# {.bg-coral}
+
+::: r-fit-text
+Style & themes
+:::
+
+##
+
+![](images/colors-fonts-sizes.png)
+
+::: footer
+<https://emilhvitfeldt.com/talk/2023-09-19-quarto-theming-positconf/>
+:::
+
+##
+
+<iframe class="slide-deck" src="embedded-slides.html#/html-documents" style="width:100%; height: 700px;"></iframe>
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: footer
+<https://emilhvitfeldt.com/talk/2024-06-05-branded-quarto/>
+:::
+
+##
+
+![](images/slide-classes.png)
+
+::: footer
+<https://emilhvitfeldt.com/talk/2024-08-06-stunning-quarto-presentations/>
+:::
+
+##
+
+<iframe class="slide-deck" src="embedded-earth.html" style="width:100%; height: 700px;"></iframe>
+
+::: {.fragment .advance-slide}
+:::
+
+::: {.fragment .advance-slide}
+:::
+
+::: footer
+<https://github.com/emilhvitfeldt/quarto-revealjs-earth>
+:::
+
+# {.bg-teal}
+
+::: r-fit-text
+Slide features
+:::
+
+##
+
+![](images/codewindow-usage.png)
+
+::: footer
+<https://github.com/emilhvitfeldt/quarto-revealjs-codewindow>
+:::
+
+##
+
+![](images/codewindow.png)
+
+::: footer
+<https://github.com/emilhvitfeldt/quarto-revealjs-codewindow>
+:::
+
+## roughnotation
+
+::: {.columns}
+::: {.column width="50%"}
+[underline]{.rn-fragment rn-type=underline rn-color=red}
+
+[circle]{.rn-fragment rn-type=circle rn-color=blue}
+
+[highlight]{.rn-fragment rn-type=highlight rn-color=yellow}
+
+[box]{.rn-fragment rn-type=box rn-color=green}
+:::
+::: {.column width="50%"}
+```{r}
+#| echo: true
+#| flourish:
+#|   - target: "filter"
+#|     style: "--rn-type: circle; --rn-color: red;"
+#|   - target: "select"
+#|     style: "--rn-type: underline; --rn-color: blue;"
+#|   - target: "mutate"
+#|     style: "--rn-type: highlight; --rn-color: yellow;"
+library(dplyr)
+mtcars |>
+  filter(mpg > 20) |>
+  select(mpg, wt, hp) |>
+  mutate(ratio = mpg / wt)
+```
+:::
+:::
+
+::: footer
+<https://github.com/emilhvitfeldt/quarto-roughnotation>
+:::
+
+## more-fragments
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.fragment .bounceIn}
+bounceIn
+:::
+
+::: {.fragment .fadeIn}
+fadeIn
+:::
+
+::: {.fragment .slideInRight}
+slideInRight
+:::
+
+::: {.fragment .zoomIn}
+zoomIn
+:::
+:::
+::: {.column width="50%"}
+[Hello World]{.fragment .letters .bounceIn}
+
+<br>
+
+[Slidecrafting]{.fragment .letters .fadeIn}
+:::
+:::
+
+::: footer
+<https://github.com/emilhvitfeldt/quarto-revealjs-more-fragments>
+:::
+
+# {.bg-yellow}
+
+::: r-fit-text
+Writing experience
+:::
+
+##
+
+![](images/sass-completion.gif)
+
+::: footer
+<https://github.com/EmilHvitfeldt/quarto-helpers>
+:::
+
+##
+
+![](images/fragments-completion.gif)
+
+::: footer
+<https://github.com/EmilHvitfeldt/quarto-helpers>
+:::
+
+##
+
+![](images/bernard.jpg){.editable}
+
+::: {.columns}
+::: {.column}
+:::
+::: {.column}
+
+::: {.codewindow .quarto}
+index.qmd
+
+```markdown
+---
+format: revealjs
+filters:
+  - editable
+---
+
+![](images/bernard.jpg){.editable}
+```
+:::
+
+::: fragment
+Coming later:
+
+- better integration with quarto
+- modify text
+- Add arrows
+- so much more
+
+:::
+
+:::
+:::
+
+::: footer
+<https://github.com/EmilHvitfeldt/quarto-revealjs-editable>
+:::
+
+## SlideCrafting Book
+
+<https://slidecrafting-book.com/>
+
+
+- [10 Minute Theme](https://slidecrafting-book.com/10-minute)
+- [CSS / SCSS](https://slidecrafting-book.com/scss)
+- [Making a Slide Theme](https://slidecrafting-book.com/theme)

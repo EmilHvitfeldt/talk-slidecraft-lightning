@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-e39505f2b70156be49b8745853350b0f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/quarto-contrib/flourish-0.0.1/injectFlourishes.js"></script>
+<script src="index_files/libs/quarto-contrib/flourish-0.0.1/flourish.js"></script>
+<script src="index_files/libs/quarto-contrib/roughnotation-0.5.1/rough-notation.iife.js"></script>
+<script src="index_files/libs/quarto-contrib/roughnotation-init-1.0.0/rough.js"></script>
+<link href="index_files/libs/quarto-contrib/roughnotation-init-1.0.0/rough.css" rel="stylesheet">
+<script src="index_files/libs/quarto-contrib/roughnotation-flourish-bridge-1.0.0/flourish-bridge.js"></script>
+<script src="index_files/libs/quarto-contrib/more-fragments-0.1.0/more-fragments.js"></script>
+<link href="index_files/libs/quarto-contrib/more-fragments-0.1.0/animate.min.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/more-fragments-0.1.0/magic.min.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/more-fragments-0.1.0/more-fragments.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.25">
+
+  <title>Title of Talk</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-cccf3f521362538de838d9c381cf3fe6.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-codewindow/codewindow.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section>
+<section id="section" class="title-slide slide level1 bg-dark center">
+<h1></h1>
+<div class="spotlight-text">
+<p>Slidecrafting</p>
+</div>
+</section>
+<section id="section-1" class="slide level2 center">
+<h2></h2>
+<div class="r-fit-text">
+<p>style &amp; themes - slide features - writing experience</p>
+</div>
+</section></section>
+<section>
+<section id="section-2" class="title-slide slide level1 bg-coral center">
+<h1></h1>
+<div class="r-fit-text">
+<p>Style &amp; themes</p>
+</div>
+</section>
+<section id="section-3" class="slide level2">
+<h2></h2>
+
+<img data-src="images/colors-fonts-sizes.png" class="r-stretch"><div class="footer">
+<p><a href="https://emilhvitfeldt.com/talk/2023-09-19-quarto-theming-positconf/" class="uri">https://emilhvitfeldt.com/talk/2023-09-19-quarto-theming-positconf/</a></p>
+</div>
+</section>
+<section id="section-4" class="slide level2">
+<h2></h2>
+<iframe class="slide-deck" src="embedded-slides.html#/html-documents" style="width:100%; height: 700px;">
+</iframe>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="footer">
+<p><a href="https://emilhvitfeldt.com/talk/2024-06-05-branded-quarto/" class="uri">https://emilhvitfeldt.com/talk/2024-06-05-branded-quarto/</a></p>
+</div>
+</section>
+<section id="section-5" class="slide level2">
+<h2></h2>
+
+<img data-src="images/slide-classes.png" class="r-stretch"><div class="footer">
+<p><a href="https://emilhvitfeldt.com/talk/2024-08-06-stunning-quarto-presentations/" class="uri">https://emilhvitfeldt.com/talk/2024-08-06-stunning-quarto-presentations/</a></p>
+</div>
+</section>
+<section id="section-6" class="slide level2">
+<h2></h2>
+<iframe class="slide-deck" src="embedded-earth.html" style="width:100%; height: 700px;">
+</iframe>
+<div class="fragment advance-slide">
+
+</div>
+<div class="fragment advance-slide">
+
+</div>
+<div class="footer">
+<p><a href="https://github.com/emilhvitfeldt/quarto-revealjs-earth" class="uri">https://github.com/emilhvitfeldt/quarto-revealjs-earth</a></p>
+</div>
+</section></section>
+<section>
+<section id="section-7" class="title-slide slide level1 bg-teal center">
+<h1></h1>
+<div class="r-fit-text">
+<p>Slide features</p>
+</div>
+</section>
+<section id="section-8" class="slide level2">
+<h2></h2>
+
+<img data-src="images/codewindow-usage.png" class="r-stretch"><div class="footer">
+<p><a href="https://github.com/emilhvitfeldt/quarto-revealjs-codewindow" class="uri">https://github.com/emilhvitfeldt/quarto-revealjs-codewindow</a></p>
+</div>
+</section>
+<section id="section-9" class="slide level2">
+<h2></h2>
+
+<img data-src="images/codewindow.png" class="r-stretch"><div class="footer">
+<p><a href="https://github.com/emilhvitfeldt/quarto-revealjs-codewindow" class="uri">https://github.com/emilhvitfeldt/quarto-revealjs-codewindow</a></p>
+</div>
+</section>
+<section id="roughnotation" class="slide level2">
+<h2>roughnotation</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="rn-fragment fragment" data-rn-type="underline" data-rn-color="red">underline</span></p>
+<p><span class="rn-fragment fragment" data-rn-type="circle" data-rn-color="blue">circle</span></p>
+<p><span class="rn-fragment fragment" data-rn-type="highlight" data-rn-color="yellow">highlight</span></p>
+<p><span class="rn-fragment fragment" data-rn-type="box" data-rn-color="green">box</span></p>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-flourish="[{&quot;target&quot;:&quot;filter&quot;,&quot;style&quot;:&quot;--rn-type: circle; --rn-color: red;&quot;},{&quot;target&quot;:&quot;select&quot;,&quot;style&quot;:&quot;--rn-type: underline; --rn-color: blue;&quot;},{&quot;target&quot;:&quot;mutate&quot;,&quot;style&quot;:&quot;--rn-type: highlight; --rn-color: yellow;&quot;}]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a>mtcars <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(mpg <span class="sc">&gt;</span> <span class="dv">20</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(mpg, wt, hp) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ratio =</span> mpg <span class="sc">/</span> wt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                mpg    wt  hp     ratio
+Mazda RX4      21.0 2.620 110  8.015267
+Mazda RX4 Wag  21.0 2.875 110  7.304348
+Datsun 710     22.8 2.320  93  9.827586
+Hornet 4 Drive 21.4 3.215 110  6.656299
+Merc 240D      24.4 3.190  62  7.648903
+Merc 230       22.8 3.150  95  7.238095
+Fiat 128       32.4 2.200  66 14.727273
+Honda Civic    30.4 1.615  52 18.823529
+Toyota Corolla 33.9 1.835  65 18.474114
+Toyota Corona  21.5 2.465  97  8.722110
+Fiat X1-9      27.3 1.935  66 14.108527
+Porsche 914-2  26.0 2.140  91 12.149533
+Lotus Europa   30.4 1.513 113 20.092531
+Volvo 142E     21.4 2.780 109  7.697842</code></pre>
+</div>
+</div>
+</div></div>
+<div class="footer">
+<p><a href="https://github.com/emilhvitfeldt/quarto-roughnotation" class="uri">https://github.com/emilhvitfeldt/quarto-roughnotation</a></p>
+</div>
+</section>
+<section id="more-fragments" class="slide level2">
+<h2>more-fragments</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="fragment bounceIn">
+<p>bounceIn</p>
+</div>
+<div class="fragment fadeIn">
+<p>fadeIn</p>
+</div>
+<div class="fragment slideInRight">
+<p>slideInRight</p>
+</div>
+<div class="fragment zoomIn">
+<p>zoomIn</p>
+</div>
+</div><div class="column" style="width:50%;">
+<p><span class="fragment letter-container bounceIn"><span class="letter-char bounceIn" data-letter-index="0">H</span><span class="letter-char bounceIn" data-letter-index="1">e</span><span class="letter-char bounceIn" data-letter-index="2">l</span><span class="letter-char bounceIn" data-letter-index="3">l</span><span class="letter-char bounceIn" data-letter-index="4">o</span> <span class="letter-char bounceIn" data-letter-index="5">W</span><span class="letter-char bounceIn" data-letter-index="6">o</span><span class="letter-char bounceIn" data-letter-index="7">r</span><span class="letter-char bounceIn" data-letter-index="8">l</span><span class="letter-char bounceIn" data-letter-index="9">d</span></span></p>
+<p><br></p>
+<p><span class="fragment letter-container fadeIn"><span class="letter-char fadeIn" data-letter-index="0">S</span><span class="letter-char fadeIn" data-letter-index="1">l</span><span class="letter-char fadeIn" data-letter-index="2">i</span><span class="letter-char fadeIn" data-letter-index="3">d</span><span class="letter-char fadeIn" data-letter-index="4">e</span><span class="letter-char fadeIn" data-letter-index="5">c</span><span class="letter-char fadeIn" data-letter-index="6">r</span><span class="letter-char fadeIn" data-letter-index="7">a</span><span class="letter-char fadeIn" data-letter-index="8">f</span><span class="letter-char fadeIn" data-letter-index="9">t</span><span class="letter-char fadeIn" data-letter-index="10">i</span><span class="letter-char fadeIn" data-letter-index="11">n</span><span class="letter-char fadeIn" data-letter-index="12">g</span></span></p>
+</div></div>
+<div class="footer">
+<p><a href="https://github.com/emilhvitfeldt/quarto-revealjs-more-fragments" class="uri">https://github.com/emilhvitfeldt/quarto-revealjs-more-fragments</a></p>
+</div>
+</section></section>
+<section>
+<section id="section-10" class="title-slide slide level1 bg-yellow center">
+<h1></h1>
+<div class="r-fit-text">
+<p>Writing experience</p>
+</div>
+</section>
+<section id="section-11" class="slide level2">
+<h2></h2>
+
+<img data-src="images/sass-completion.gif" class="r-stretch"><div class="footer">
+<p><a href="https://github.com/EmilHvitfeldt/quarto-helpers" class="uri">https://github.com/EmilHvitfeldt/quarto-helpers</a></p>
+</div>
+</section>
+<section id="section-12" class="slide level2">
+<h2></h2>
+
+<img data-src="images/fragments-completion.gif" class="r-stretch"><div class="footer">
+<p><a href="https://github.com/EmilHvitfeldt/quarto-helpers" class="uri">https://github.com/EmilHvitfeldt/quarto-helpers</a></p>
+</div>
+</section>
+<section id="section-13" class="slide level2">
+<h2></h2>
+
+<img data-src="images/bernard.jpg" class="editable r-stretch"><div class="columns">
+<div class="column">
+
+</div><div class="column">
+<div class="codewindow quarto">
+<p>index.qmd</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> revealjs</span></span>
+<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
+<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">  - editable</span></span>
+<span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/bernard.jpg)</span>{.editable}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment">
+<p>Coming later:</p>
+<ul>
+<li>better integration with quarto</li>
+<li>modify text</li>
+<li>Add arrows</li>
+<li>so much more</li>
+</ul>
+</div>
+</div></div>
+<div class="footer">
+<p><a href="https://github.com/EmilHvitfeldt/quarto-revealjs-editable" class="uri">https://github.com/EmilHvitfeldt/quarto-revealjs-editable</a></p>
+</div>
+</section>
+<section id="slidecrafting-book" class="slide level2">
+<h2>SlideCrafting Book</h2>
+<p><a href="https://slidecrafting-book.com/" class="uri">https://slidecrafting-book.com/</a></p>
+<ul>
+<li><a href="https://slidecrafting-book.com/10-minute">10 Minute Theme</a></li>
+<li><a href="https://slidecrafting-book.com/scss">CSS / SCSS</a></li>
+<li><a href="https://slidecrafting-book.com/theme">Making a Slide Theme</a></li>
+</ul>
+
+<script> window._input_file = "---\n" + "format:\n" + "  revealjs:\n" + "    theme: [default, styles.scss]\n" + "    width: 1280\n" + "    height: 720\n" + "    include-after-body:\n" + "      - \"all-the-js-code.html\"\n" + "revealjs-plugins:\n" + "  - editable\n" + "  - codewindow\n" + "filters:\n" + "  - flourish\n" + "  - roughnotation\n" + "  - more-fragments\n" + "  - editable\n" + "pagetitle: Title of Talk\n" + "echo: false\n" + "code-line-numbers: false\n" + "---\n" + "\n" + "# {.bg-dark}\n" + "\n" + "::: {.spotlight-text}\n" + "Slidecrafting\n" + ":::\n" + "\n" + "## {.center}\n" + "\n" + "::: r-fit-text\n" + "style & themes - slide features - writing experience\n" + ":::\n" + "\n" + "# {.bg-coral}\n" + "\n" + "::: r-fit-text\n" + "Style & themes\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/colors-fonts-sizes.png)\n" + "\n" + "::: footer\n" + "<https://emilhvitfeldt.com/talk/2023-09-19-quarto-theming-positconf/>\n" + ":::\n" + "\n" + "##\n" + "\n" + "<iframe class=\"slide-deck\" src=\"embedded-slides.html#/html-documents\" style=\"width:100%; height: 700px;\"></iframe>\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: footer\n" + "<https://emilhvitfeldt.com/talk/2024-06-05-branded-quarto/>\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/slide-classes.png)\n" + "\n" + "::: footer\n" + "<https://emilhvitfeldt.com/talk/2024-08-06-stunning-quarto-presentations/>\n" + ":::\n" + "\n" + "##\n" + "\n" + "<iframe class=\"slide-deck\" src=\"embedded-earth.html\" style=\"width:100%; height: 700px;\"></iframe>\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: {.fragment .advance-slide}\n" + ":::\n" + "\n" + "::: footer\n" + "<https://github.com/emilhvitfeldt/quarto-revealjs-earth>\n" + ":::\n" + "\n" + "# {.bg-teal}\n" + "\n" + "::: r-fit-text\n" + "Slide features\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/codewindow-usage.png)\n" + "\n" + "::: footer\n" + "<https://github.com/emilhvitfeldt/quarto-revealjs-codewindow>\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/codewindow.png)\n" + "\n" + "::: footer\n" + "<https://github.com/emilhvitfeldt/quarto-revealjs-codewindow>\n" + ":::\n" + "\n" + "## roughnotation\n" + "\n" + "::: {.columns}\n" + "::: {.column width=\"50%\"}\n" + "[underline]{.rn-fragment rn-type=underline rn-color=red}\n" + "\n" + "[circle]{.rn-fragment rn-type=circle rn-color=blue}\n" + "\n" + "[highlight]{.rn-fragment rn-type=highlight rn-color=yellow}\n" + "\n" + "[box]{.rn-fragment rn-type=box rn-color=green}\n" + ":::\n" + "::: {.column width=\"50%\"}\n" + "```{r}\n" + "#| echo: true\n" + "#| flourish:\n" + "#|   - target: \"filter\"\n" + "#|     style: \"--rn-type: circle; --rn-color: red;\"\n" + "#|   - target: \"select\"\n" + "#|     style: \"--rn-type: underline; --rn-color: blue;\"\n" + "#|   - target: \"mutate\"\n" + "#|     style: \"--rn-type: highlight; --rn-color: yellow;\"\n" + "library(dplyr)\n" + "mtcars |>\n" + "  filter(mpg > 20) |>\n" + "  select(mpg, wt, hp) |>\n" + "  mutate(ratio = mpg / wt)\n" + "```\n" + ":::\n" + ":::\n" + "\n" + "::: footer\n" + "<https://github.com/emilhvitfeldt/quarto-roughnotation>\n" + ":::\n" + "\n" + "## more-fragments\n" + "\n" + "::: {.columns}\n" + "::: {.column width=\"50%\"}\n" + "::: {.fragment .bounceIn}\n" + "bounceIn\n" + ":::\n" + "\n" + "::: {.fragment .fadeIn}\n" + "fadeIn\n" + ":::\n" + "\n" + "::: {.fragment .slideInRight}\n" + "slideInRight\n" + ":::\n" + "\n" + "::: {.fragment .zoomIn}\n" + "zoomIn\n" + ":::\n" + ":::\n" + "::: {.column width=\"50%\"}\n" + "[Hello World]{.fragment .letters .bounceIn}\n" + "\n" + "<br>\n" + "\n" + "[Slidecrafting]{.fragment .letters .fadeIn}\n" + ":::\n" + ":::\n" + "\n" + "::: footer\n" + "<https://github.com/emilhvitfeldt/quarto-revealjs-more-fragments>\n" + ":::\n" + "\n" + "# {.bg-yellow}\n" + "\n" + "::: r-fit-text\n" + "Writing experience\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/sass-completion.gif)\n" + "\n" + "::: footer\n" + "<https://github.com/EmilHvitfeldt/quarto-helpers>\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/fragments-completion.gif)\n" + "\n" + "::: footer\n" + "<https://github.com/EmilHvitfeldt/quarto-helpers>\n" + ":::\n" + "\n" + "##\n" + "\n" + "![](images/bernard.jpg){.editable}\n" + "\n" + "::: {.columns}\n" + "::: {.column}\n" + ":::\n" + "::: {.column}\n" + "\n" + "::: {.codewindow .quarto}\n" + "index.qmd\n" + "\n" + "```markdown\n" + "---\n" + "format: revealjs\n" + "filters:\n" + "  - editable\n" + "---\n" + "\n" + "![](images/bernard.jpg){.editable}\n" + "```\n" + ":::\n" + "\n" + "::: fragment\n" + "Coming later:\n" + "\n" + "- better integration with quarto\n" + "- modify text\n" + "- Add arrows\n" + "- so much more\n" + "\n" + ":::\n" + "\n" + ":::\n" + ":::\n" + "\n" + "::: footer\n" + "<https://github.com/EmilHvitfeldt/quarto-revealjs-editable>\n" + ":::\n" + "\n" + "## SlideCrafting Book\n" + "\n" + "<https://slidecrafting-book.com/>\n" + "\n" + "\n" + "- [10 Minute Theme](https://slidecrafting-book.com/10-minute)\n" + "- [CSS / SCSS](https://slidecrafting-book.com/scss)\n" + "- [Making a Slide Theme](https://slidecrafting-book.com/theme)\n" + ""</script>
+<script> window._input_filename = '/Users/emilhvitfeldt/Desktop/talk-slidecraft-lightning/index.qmd'</script>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/revealeditable/editable.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-codewindow/codewindow.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, Revealeditable, RevealCodewindow, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script type="text/javascript">
+    // Generate spotlight text spans
+    document.querySelectorAll('.spotlight-text').forEach(container => {
+      const text = container.textContent.trim();
+      container.textContent = '';
+      for (let i = 0; i < 30; i++) {
+        const span = document.createElement('span');
+        span.textContent = text;
+        container.appendChild(span);
+      }
+    });
+
+    // Copy bg-* classes from level1 slides to their stack wrapper (only the wrapper, not siblings)
+    document.querySelectorAll('.level1[class*="bg-"]').forEach(slide => {
+      const bgClass = [...slide.classList].find(c => c.startsWith('bg-'));
+      if (bgClass && slide.parentElement.tagName === 'SECTION') {
+        // Add class only to wrapper, not to child slides
+        slide.parentElement.classList.add(bgClass + '-stack');
+      }
+    });
+
+    // Advance embedded slides on fragment click
+    Reveal.on('ready', () => {
+      Reveal.on('fragmentshown', event => {
+        if (event.fragment.classList.contains("advance-slide")) {
+          const iframe = Reveal.getCurrentSlide().querySelector("iframe");
+          if (iframe) {
+            try {
+              iframe.contentWindow.Reveal.right();
+            } catch(e) {
+              console.log("Cannot access iframe Reveal - likely cross-origin");
+            }
+          }
+        }
+      });
+
+      Reveal.on('fragmenthidden', event => {
+        if (event.fragment.classList.contains("advance-slide")) {
+          const iframe = Reveal.getCurrentSlide().querySelector("iframe");
+          if (iframe) {
+            try {
+              iframe.contentWindow.Reveal.left();
+            } catch(e) {
+              console.log("Cannot access iframe Reveal - likely cross-origin");
+            }
+          }
+        }
+      });
+
+      // Live update codewindow when editable image moves
+      let updateInterval = null;
+      let watcherActive = false;
+
+      const setupBernardWatcher = () => {
+        const bernardImg = document.querySelector('img[src*="bernard"], img[data-src*="bernard"]');
+        if (!bernardImg) return;
+
+        const slide = bernardImg.closest('section');
+        const codeElement = slide?.querySelector('.codewindow pre code');
+        if (!codeElement) return;
+
+        let lastStyle = '';
+
+        const updateCode = () => {
+          const imgStyle = bernardImg.getAttribute('style') || '';
+          const container = bernardImg.parentElement;
+          const containerStyle = container?.getAttribute('style') || '';
+          const combinedStyle = imgStyle + containerStyle;
+
+          if (combinedStyle === lastStyle) return;
+          lastStyle = combinedStyle;
+
+          const widthMatch = imgStyle.match(/width:\s*([\d.]+)/);
+          const heightMatch = imgStyle.match(/height:\s*([\d.]+)/);
+          const leftMatch = containerStyle.match(/left:\s*([\d.-]+)/);
+          const topMatch = containerStyle.match(/top:\s*([\d.-]+)/);
+
+          let attrs = '.editable';
+          if (widthMatch) attrs += ` width="${Math.round(parseFloat(widthMatch[1]))}px"`;
+          if (heightMatch) attrs += ` height="${Math.round(parseFloat(heightMatch[1]))}px"`;
+          if (leftMatch) attrs += ` left="${Math.round(parseFloat(leftMatch[1]))}px"`;
+          if (topMatch) attrs += ` top="${Math.round(parseFloat(topMatch[1]))}px"`;
+
+          codeElement.textContent = '---\nformat: revealjs\nfilters:\n  - editable\n---\n\n![](images/bernard.jpg){' + attrs + '}';
+        };
+
+        const startWatching = () => {
+          if (watcherActive) return;
+          watcherActive = true;
+          lastStyle = bernardImg.getAttribute('style') || '';
+          // Clear any existing interval
+          if (updateInterval) clearInterval(updateInterval);
+          // Poll for changes every 100ms
+          updateInterval = setInterval(updateCode, 100);
+        };
+
+        // Start watching only after first interaction
+        bernardImg.addEventListener('mousedown', startWatching);
+      };
+
+      // Try setup now and on every slide change (with delay to let images load)
+      setTimeout(setupBernardWatcher, 500);
+      Reveal.on('slidechanged', () => setTimeout(setupBernardWatcher, 100));
+    });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
